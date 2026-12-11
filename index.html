@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashflow Summary ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">💸</div>
+        <div>
+          <h1>Cashflow <span>Tracker</span></h1>
+          <p>Atur duit biar gak boncos akhir bulan</p>
+        </div>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-btn" title="Ganti Tema" aria-label="Ganti Tema">
+        🌙
+      </button>
+    </header>
+
+    <!-- Bottom / Top Pill Navigation -->
+    <nav class="nav-menu">
+      <button type="button" class="nav-btn active" data-target="menu-input">
+        <span class="nav-icon">➕</span>
+        <span>Catat</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="menu-history">
+        <span class="nav-icon">🧾</span>
+        <span>History</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="menu-summary">
+        <span class="nav-icon">📊</span>
+        <span>Summary</span>
+      </button>
+    </nav>
+
+    <!-- MENU 1: CATAT TRANSAKSI -->
+    <section id="menu-input" class="menu-section active">
+      <!-- Hero Card Hari Ini -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="badge-date" id="label-hari-ini">Hari Ini</span>
+          <span class="status-pill" id="status-hari-ini">Aman terkendali ✨</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <small>Pengeluaran Hari Ini</small>
+            <h2 id="hero-keluar">Rp 0</h2>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat-item">
+            <small>Pemasukan Hari Ini</small>
+            <h2 id="hero-masuk" class="text-mint">Rp 0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Input -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h3>Tambah Transaksi Baru</h3>
+        </div>
+
+        <form id="transaction-form">
+          <!-- Segmented Toggle Jenis Transaksi -->
+          <div class="type-selector">
+            <input type="hidden" id="tipe" value="keluar">
+            <button type="button" class="type-btn active keluar" data-type="keluar">
+              📉 Pengeluaran
+            </button>
+            <button type="button" class="type-btn masuk" data-type="masuk">
+              📈 Pemasukan
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="tanggal">Tanggal</label>
+              <input type="date" id="tanggal" required>
+            </div>
+
+            <div class="field">
+              <label for="jumlah">Nominal (Rp)</label>
+              <input type="number" id="jumlah" placeholder="25000" min="1" required>
+            </div>
+          </div>
+
+          <!-- Quick Nominal Chips -->
+          <div class="quick-chips" aria-label="Tambah nominal cepat">
+            <button type="button" class="chip-btn" data-add="10000">+10rb</button>
+            <button type="button" class="chip-btn" data-add="20000">+20rb</button>
+            <button type="button" class="chip-btn" data-add="50000">+50rb</button>
+            <button type="button" class="chip-btn" data-add="100000">+100rb</button>
+            <button type="button" class="chip-btn chip-reset" id="reset-nominal">Reset</button>
+          </div>
+
+          <div class="field">
+            <label for="deskripsi">Keterangan</label>
+            <input type="text" id="deskripsi" placeholder="Misal: Kopi kenangan, Bensin, Uang saku..." required>
+          </div>
+
+          <!-- Interactive Category Picker -->
+          <div class="field">
+            <label>Pilih Kategori</label>
+            <input type="hidden" id="kategori" value="Makan & Minum">
+            <div class="category-grid" id="category-picker">
+              <button type="button" class="cat-pill active" data-cat="Makan & Minum">
+                <span>🍔</span> Makan & Minum
+              </button>
+              <button type="button" class="cat-pill" data-cat="Transportasi">
+                <span>🛵</span> Transportasi
+              </button>
+              <button type="button" class="cat-pill" data-cat="Kuliah & Fotokopi">
+                <span>📚</span> Kuliah & Fotokopi
+              </button>
+              <button type="button" class="cat-pill" data-cat="Uang Saku / Gaji">
+                <span>💰</span> Uang Saku / Gaji
+              </button>
+              <button type="button" class="cat-pill" data-cat="Lainnya">
+                <span>✨</span> Lainnya
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Simpan Transaksi</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MENU 2: HISTORY -->
+    <section id="menu-history" class="menu-section">
+      <div class="card-panel filter-panel">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-mode="harian">Per Hari</button>
+          <button type="button" class="mode-btn" data-mode="bulanan">Per Bulan</button>
+        </div>
+
+        <div class="filter-controls">
+          <div id="kontrol-harian" class="control-group">
+            <label for="pilih-tanggal">Tanggal</label>
+            <div class="date-nav">
+              <button type="button" id="prev-day" title="Hari sebelumnya">‹</button>
+              <input type="date" id="pilih-tanggal">
+              <button type="button" id="next-day" title="Hari berikutnya">›</button>
+            </div>
+          </div>
+
+          <div id="kontrol-bulanan" class="control-group hidden">
+            <label for="pilih-bulan">Bulan</label>
+            <input type="month" id="pilih-bulan">
+          </div>
+
+          <div class="control-group">
+            <label for="filter-kategori">Filter Kategori</label>
+            <select id="filter-kategori">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Makan & Minum">🍔 Makan & Minum</option>
+              <option value="Transportasi">🛵 Transportasi</option>
+              <option value="Kuliah & Fotokopi">📚 Kuliah & Fotokopi</option>
+              <option value="Uang Saku / Gaji">💰 Uang Saku / Gaji</option>
+              <option value="Lainnya">✨ Lainnya</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="period-header">
+        <div>
+          <h3 id="judul-periode">Laporan Hari Ini</h3>
+          <span id="jumlah-transaksi" class="count-badge">0 transaksi</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card income">
+          <span class="stat-icon">📥</span>
+          <small>Pemasukan</small>
+          <p id="total-masuk">Rp 0</p>
+        </div>
+        <div class="stat-card expense">
+          <span class="stat-icon">📤</span>
+          <small>Pengeluaran</small>
+          <p id="total-keluar">Rp 0</p>
+        </div>
+        <div class="stat-card balance">
+          <span class="stat-icon">💳</span>
+          <small>Selisih</small>
+          <p id="total-saldo">Rp 0</p>
+        </div>
+      </div>
+
+      <ul id="transaction-list" class="tx-list"></ul>
+    </section>
+
+    <!-- MENU 3: SUMMARY -->
+    <section id="menu-summary" class="menu-section">
+      <div class="card-panel filter-panel">
+        <div class="summary-filter-row">
+          <div>
+            <label for="summary-bulan">Periode Laporan</label>
+            <small class="sub-label">Cek seberapa boros bulan ini</small>
+          </div>
+          <input type="month" id="summary-bulan">
+        </div>
+      </div>
+
+      <!-- Health Banner -->
+      <div class="health-card" id="health-card">
+        <div class="health-emoji" id="health-emoji">😎</div>
+        <div class="health-info">
+          <strong id="health-title">Keuangan Sehat!</strong>
+          <p id="health-desc">Catat pemasukan & pengeluaran buat lihat analisanya.</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card income">
+          <small>Total Masuk</small>
+          <p id="sum-total-masuk">Rp 0</p>
+        </div>
+        <div class="stat-card expense">
+          <small>Total Keluar</small>
+          <p id="sum-total-keluar">Rp 0</p>
+        </div>
+        <div class="stat-card ratio">
+          <small>Rasio Keluar</small>
+          <p id="sum-persen-keluar">0%</p>
+        </div>
+      </div>
+
+      <div class="card-panel chart-panel">
+        <div class="chart-header">
+          <h3>Breakdown Pengeluaran</h3>
+          <p id="catatan-chart">Persentase tiap kategori dibanding total pemasukan bulan terpilih.</p>
+        </div>
+
+        <div class="chart-content">
+          <div class="pie-wrapper">
+            <div id="pie-chart" class="pie-chart" role="img" aria-label="Diagram donat persentase pengeluaran">
+              <div class="pie-center">
+                <span>Terpakai</span>
+                <strong id="pie-center-value">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <ul id="legend-list" class="legend-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
